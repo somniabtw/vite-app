@@ -1,0 +1,16 @@
+$bg-color: bisque;
+
+body {
+  margin: 0;
+  background-color: $bg-color;
+}
+
+.container {
+  max-width: 1200px;
+  padding: 20px;
+  margin: 0 auto;
+
+  h1 {
+    font-size: 32px;
+  }
+}

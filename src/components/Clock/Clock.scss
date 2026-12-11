@@ -1,0 +1,18 @@
+@use '../../assets/fonts/font-ds-digital';
+
+.clock-container
+{
+  text-align: center;
+
+  .clock-header
+  {
+    font-size: 56px;
+    font-family: cambria;
+  }
+
+  .clock-time
+  {
+    font-size: 60px;
+    font-family: 'DS-Digital';
+  }
+}
