@@ -1,11 +1,11 @@
-# Universal Button
+# vite-app
 
-It has a lot. A lot of stuff.
+homework place for (right now) "universal button" and "category store page"
 
-## What does it do?
+# universal button
 
-Everything, literally. Everything what bootstrap 5 can offer.
+just a button that does everything that bootstrap 5 buttons can do
 
-## Would you use it?
+# category store page
 
-No pls don't
+to do

@@ -1,6 +1,6 @@
 import './App.css'
 // import Clock from "../../components/Clock/Clock.jsx";
-import Button from "../../components/Button/Button.jsx";
+import Button from "../../../components/Button/Button.jsx";
 
 function App()
 {

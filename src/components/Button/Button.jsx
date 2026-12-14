@@ -2,7 +2,7 @@ import './Button.scss';
 
 let Button = (props) =>
 {
-    const Variants = {
+    const ButtonVariants = {
         "primary": "primary",
         "secondary": "secondary",
         "success": "success",
@@ -14,7 +14,7 @@ let Button = (props) =>
         "link": "link"
     };
 
-    const States = {
+    const ButtonStates = {
         "loading": "loading",
         "active": "active",
         "focus": "focus",
@@ -64,9 +64,9 @@ let Button = (props) =>
         }
     }
 
-    let variantPresented = props.variant === undefined ? null: Variants[props.variant];
-    let outlinePresented = props.outline === undefined ? null :Variants[props.outline];
-    let state = props.state === undefined ? null : States[props.state];
+    let variantPresented = props.variant === undefined ? null: ButtonVariants[props.variant];
+    let outlinePresented = props.outline === undefined ? null :ButtonVariants[props.outline];
+    let state = props.state === undefined ? null : ButtonStates[props.state];
     let isDisabled = Boolean(props.disabled);
     let largeOrSmall = getSmallOrLarge();
     let buttonClassName = props.className ?? null;
