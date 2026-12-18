@@ -25,16 +25,16 @@ const StoreOffcanvas = ({ show, handleClose }) => {
                             <Link to="/" onClick={handleClose}>Home</Link>
                         </li>
                         <li className="nav-item">
-                            <Link to="/about-us" onClick={handleClose}>About us</Link>
+                            <Link to="about-us" onClick={handleClose}>About us</Link>
                         </li>
                         <li className="nav-item">
-                            <Link to="/products" onClick={handleClose}>Products</Link>
+                            <Link to="products" onClick={handleClose}>Products</Link>
                         </li>
                         <li className="nav-item">
-                            <Link to="/Testimonials" onClick={handleClose}>Testimonials</Link>
+                            <Link to="testimonials" onClick={handleClose}>Testimonials</Link>
                         </li>
                         <li className="nav-item">
-                            <Link to="/contact-us" onClick={handleClose}>Contact</Link>
+                            <Link to="contact-us" onClick={handleClose}>Contact</Link>
                         </li>
                     </ul>
                 </div>
