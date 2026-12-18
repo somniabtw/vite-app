@@ -1,12 +1,24 @@
-
 import './StoreNavbar.scss';
 import { Navbar } from "react-bootstrap";
 import { Link } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import StoreOffcanvas from "../StoreOffcanvas/StoreOffcanvas.jsx";
 
-const StoreNavbar = () => {
+const StoreNavbar = (props) => {
     const [show, setShow] = useState(false);
+    const [phone, setPhone] = useState(null);
+
+    useEffect(() =>
+    {
+        const loadPhone = () =>
+        {
+            const phoneInfo = props.contactInfo.find(item => item.type === 'phone');
+
+            setPhone(phoneInfo || null);
+        }
+
+        loadPhone();
+    });
 
     return (
         <>
@@ -24,7 +36,6 @@ const StoreNavbar = () => {
                     {/* Navigation Links */}
                     <div className="mx-auto d-lg-block d-none">
                         <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-
                             <li className="nav-item">
                                 <Link className="nav-link active" to="/">
                                     Home
@@ -50,21 +61,22 @@ const StoreNavbar = () => {
                             </li>
 
                             <li className="nav-item">
-                                <Link className="nav-link" to="contact-us">
+                                <Link className="nav-link" to="contact">
                                     Contact
                                 </Link>
                             </li>
-
                         </ul>
                     </div>
 
                     {/* Phone & Menu Button */}
                     <div className="d-flex align-items-center gap-4">
 
-                        <span className="d-flex align-items-center gap-2 fw-bold">
-                            <i className="bi bi-telephone"></i>
-                            <span>+901234576</span>
-                        </span>
+                        {phone && (
+                            <span className="d-flex align-items-center gap-2 fw-bold">
+                                <i className={"bi " + phone.icon}></i>
+                                <span>{phone.data}</span>
+                            </span>
+                        )}
 
                         <button
                             type="button"

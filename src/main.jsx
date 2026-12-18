@@ -12,14 +12,15 @@ import './main.scss';
 import StoreLayout from './containers/layouts/Store/StoreLayout.jsx';
 import StoreNavbar from './components/StoreNavbar/StoreNavbar.jsx';
 import StoreFooter from './components/StoreFooter/StoreFooter.jsx';
+import mocks from "../public/mocks/mocks.jsx";
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
       <BrowserRouter>
           {/* <AppLayout /> */}
-          <StoreNavbar />
+          <StoreNavbar contactInfo={mocks.ContactInfo}/>
           <StoreLayout />
-          <StoreFooter />
+          <StoreFooter socialLinks={mocks.SocialLinks} contactInfo={mocks.ContactInfo}/>
           <ToastContainer
               position="top-right"
               autoClose={5000}
@@ -34,5 +35,5 @@ createRoot(document.getElementById('root')).render(
               transition={Bounce}
           />
       </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 )

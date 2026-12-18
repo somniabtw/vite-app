@@ -1,6 +1,6 @@
-import './ContactUs.scss';
+import './Contact.scss';
 
-const ContactUs = () =>
+const Contact = () =>
 {
     return (
         <>
@@ -9,4 +9,4 @@ const ContactUs = () =>
     );
 };
 
-export default ContactUs;
+export default Contact;

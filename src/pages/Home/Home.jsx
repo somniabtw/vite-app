@@ -4,8 +4,10 @@ import Swiper from 'swiper/bundle';
 
 import 'swiper/css/bundle';
 import './Home.scss';
+import StoreSlide from "../../components/Slide/StoreSlide.jsx";
+import ProductSlide from "../../components/ProductSlide/ProductSlide.jsx";
 
-const Home = () => {
+const Home = (props) => {
     const heroSwiperRef = useRef(null);
     const productsSwiperRef = useRef(null);
 
@@ -61,101 +63,23 @@ const Home = () => {
         };
     }, []);
 
-    const products = [
-        {
-            image: '/assets/images/product-img-1.jpg',
-            name: 'Modern Chair',
-            oldPrice: '$59.00',
-            price: '$29.00',
-        },
-        {
-            image: '/assets/images/product-img-2.jpg',
-            name: 'Floor Lamp',
-            oldPrice: '$95.00',
-            price: '$89.00',
-        },
-        {
-            image: '/assets/images/product-img-5.jpg',
-            name: 'High Back Boss Chair',
-            oldPrice: '$78.00',
-            price: '$68.00',
-        },
-        {
-            image: '/assets/images/product-img-6.jpg',
-            name: 'Fancy Metal Clock',
-            oldPrice: '$58.00',
-            price: '$38.00',
-        },
-        {
-            image: '/assets/images/product-img-3.jpg',
-            name: 'Comfort Chair',
-            oldPrice: '$38.00',
-            price: '$28.00',
-        },
-    ];
-
-    const slides = [
-        {
-            image: '/assets/images/slider/slider-img-2.png',
-            discount: '20% Sale',
-            title: 'Comfy Sofa Home-Office',
-            description: 'Comfortable and stylish sofa for your home office.',
-            price: '$50',
-        },
-        {
-            image: '/assets/images/slider/slider-img-1.png',
-            discount: '10% Sale',
-            title: 'Exchange your old furniture',
-            description: 'Save up to $50 for your home office.',
-            price: '$45',
-        },
-        {
-            image: '/assets/images/slider/slider-img-3.png',
-            discount: '25% Sale',
-            title: 'Crafted royal comfort sofa',
-            description: 'Experience the elegance of timeless craftsmanship.',
-            price: '$89',
-        },
-    ];
-
     return (
         <main className="home-page">
+
             {/* HERO SLIDER */}
+
             <section className="home-hero">
                 <div className="container">
                     <div className="row justify-content-center">
                         <div className="col-12 col-xxl-10">
                             <div className="swiper hero-swiper" ref={heroSwiperRef}>
                                 <div className="swiper-wrapper">
-                                    {slides.map((slide, index) => (
-                                        <div className="swiper-slide" key={index}>
-                                            <div className="hero-slide">
-                                                {/* Heading */}
-                                                <div className="hero-heading">
-                                                    <h1>{slide.discount}</h1>
-                                                    <h2>{slide.title}</h2>
-                                                </div>
-                                                {/* Furniture image */}
-                                                <div className="hero-image-wrapper">
-                                                    <img
-                                                        src={slide.image}
-                                                        alt={slide.title}
-                                                        className="hero-image"
-                                                    />
-                                                </div>
-                                                {/* Description and CTA */}
-                                                <div className="hero-details">
-                                                    <p>{slide.description}</p>
-                                                    <span className="hero-price">
-                                                        {slide.price}
-                                                    </span>
-                                                    <a href="/products" className="btn btn-primary">
-                                                        View Details
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))}
+                                    {
+                                        props.heroSlides.map((slide, index) =>
+                                        (
+                                            <StoreSlide slide={slide} key={index}/>
+                                        ))
+                                    }
                                 </div>
                                 {/* Navigation */}
                                 <div className="swiper-button-prev"></div>
@@ -167,6 +91,7 @@ const Home = () => {
             </section>
 
             {/* FAVORITE COLLECTION */}
+
             <section className="home-products py-lg-10 py-5 bg-white">
                 <div className="container">
                     <div className="row mb-md-5 mb-4">
@@ -183,40 +108,20 @@ const Home = () => {
                     </div>
                     <div className="swiper" ref={productsSwiperRef}>
                         <div className="swiper-wrapper">
-                            {products.map((product, index) => (
-                                <div className="swiper-slide" key={index}>
-                                    <div className="product-card">
-                                        <a href="/products">
-                                            <img
-                                                src={product.image}
-                                                alt={product.name}
-                                                className="img-fluid product-image"
-                                            />
-                                        </a>
-                                        <div className="text-center product-info">
-                                            <h3 className="mt-3 h5">
-                                                <a href="/products">
-                                                    {product.name}
-                                                </a>
-                                            </h3>
-                                            <div className="product-price">
-                                                <span className="old-price">
-                                                    {product.oldPrice}
-                                                </span>
-                                                <span className="current-price">
-                                                    {product.price}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
+                            {
+                                props.products.map((product, index) =>
+                                (
+                                    <ProductSlide product={product} key={index} />
+                                ))
+                            }
                         </div>
                         <div className="swiper-pagination"></div>
                     </div>
                 </div>
             </section>
+
             {/* TESTIMONIAL */}
+
             <section
                 className="home-testimonial py-lg-11 py-6"
                 style={{

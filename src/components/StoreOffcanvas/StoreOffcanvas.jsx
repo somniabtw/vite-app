@@ -34,7 +34,7 @@ const StoreOffcanvas = ({ show, handleClose }) => {
                             <Link to="testimonials" onClick={handleClose}>Testimonials</Link>
                         </li>
                         <li className="nav-item">
-                            <Link to="contact-us" onClick={handleClose}>Contact</Link>
+                            <Link to="contact" onClick={handleClose}>Contact</Link>
                         </li>
                     </ul>
                 </div>

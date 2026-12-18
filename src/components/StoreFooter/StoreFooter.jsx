@@ -1,7 +1,24 @@
 import './StoreFooter.scss'
 import {Link} from "react-router";
+import {useEffect, useState} from "react";
 
-const StoreFooter = () => {
+const StoreFooter = (props) =>
+{
+    const [socialLinks, setSocialLinks] = useState([]);
+    const [contactEmail, setContactEmail] = useState("");
+
+    useEffect(() =>
+    {
+        const load = () =>
+        {
+            const contactEmail = props.contactInfo.find(item => item.type === 'email');
+
+            setSocialLinks(props.socialLinks ?? []);
+            setContactEmail(contactEmail || "");
+        };
+
+        load();
+    }, [props.socialLinks, props.contactInfo]);
 
     return (
         <footer className="bg-dark  pt-8 footer">
@@ -30,21 +47,14 @@ const StoreFooter = () => {
                         </div>
                         <div className="col-lg-6 col-md-6 mb-4">
                             <div className="d-flex gap-3 justify-content-start justify-content-lg-end">
-                                <a href="#" className="btn btn-outline-light btn-icon">
-                                    <i className="bi bi-facebook"></i>
-                                </a>
-
-                                <a href="#" className="btn btn-outline-light btn-icon">
-                                    <i className="bi bi-twitter"></i>
-                                </a>
-
-                                <a href="#" className="btn btn-outline-light btn-icon">
-                                    <i className="bi bi-instagram"></i>
-                                </a>
-
-                                <a href="#" className="btn btn-outline-light btn-icon">
-                                    <i className="bi bi-linkedin"></i>
-                                </a>
+                                {
+                                    socialLinks.map((item, index) =>
+                                    (
+                                        <a href={item.url} className="btn btn-outline-light btn-icon" key={index}>
+                                            <i className={"bi bi-" + item.name.toLowerCase()}></i>
+                                        </a>
+                                    ))
+                                }
                             </div>
                         </div>
                     </div>
@@ -52,7 +62,7 @@ const StoreFooter = () => {
                         <div className="col-lg-6 col-md-6 mb-4">
                             <div className="d-flex flex-column">
                                 <span>Email Id</span>
-                                <span className="h3 fw-light">Info@example.com</span>
+                                <span className="h3 fw-light">{contactEmail.data}</span>
                             </div>
                         </div>
 
