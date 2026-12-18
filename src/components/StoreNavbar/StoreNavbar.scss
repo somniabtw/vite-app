@@ -1,0 +1,132 @@
+
+$dark: #212529;
+$muted: #777777;
+$accent: #b88e5a;
+$white: #ffffff;
+$border: #eeeeee;
+
+.navbar-custom {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  min-height: 82px;
+  padding: 16px 45px !important;
+  background: $white;
+  border-bottom: 1px solid $border;
+  z-index: 1030;
+
+  .container-fluid {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    color: $dark;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.15;
+
+    span span:first-child {
+      letter-spacing: 2px !important;
+    }
+  }
+
+  .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    margin: 0;
+
+    .nav-item {
+      a {
+        position: relative;
+        display: inline-block;
+        padding: 10px 0;
+        color: $dark;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+        transition: color 0.3s ease;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 4px;
+          left: 0;
+          width: 0;
+          height: 1px;
+          background: $accent;
+          transition: width 0.3s ease;
+        }
+
+        &:hover,
+        &.active {
+          color: $accent;
+
+          &::after {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+
+  .d-flex.align-items-center {
+    .fw-bold {
+      display: flex;
+      align-items: center;
+      color: $dark;
+      font-size: 13px;
+      font-weight: 600 !important;
+      letter-spacing: 0.3px;
+
+      i {
+        font-size: 16px;
+      }
+    }
+
+    > a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $dark;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $accent;
+      }
+
+      svg {
+        width: 25px;
+        height: 25px;
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-custom {
+    padding: 15px 25px !important;
+    min-height: 72px;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-custom {
+    padding: 14px 18px !important;
+
+    .d-flex.align-items-center {
+      gap: 18px !important;
+
+      .fw-bold {
+        font-size: 11px;
+      }
+    }
+  }
+}

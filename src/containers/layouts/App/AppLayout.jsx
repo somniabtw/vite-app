@@ -1,8 +1,8 @@
-import './App.css'
+import './AppLayout.css'
 // import Clock from "../../components/Clock/Clock.jsx";
 import Button from "../../../components/Button/Button.jsx";
 
-function App()
+function AppLayout()
 {
     const handleClick = (message) => {
         alert(message);
@@ -201,4 +201,4 @@ function App()
 );
 }
 
-export default App;
+export default AppLayout;

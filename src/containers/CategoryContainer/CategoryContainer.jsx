@@ -5,23 +5,35 @@ import {useEffect, useState} from "react";
 import {toast} from "react-toastify";
 
 const CategoryContainer = () => {
-    const API_URL = 'https://dummyjson.com/products/categories';
+    const API_URL = '';
+    const config =
+        {
+            method: 'GET',
+            headers:
+                {
+
+                }
+        };
 
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() =>
     {
-        (async () => {
+        (async () =>
+        {
             try
             {
-                const response = await fetch(API_URL);
+                const response = await fetch(API_URL, config);
 
-                if (!response.ok) throw new Error("Failed to fetch categories.");
+                if (!response.ok)
+                {
+                    throw new Error("Failed to fetch categories.");
+                }
 
-                const data = response.json();
-                console.log(data);
-                setCategories(await data);
+                const data = await response.json();
+
+                setCategories(data);
             }
             catch (e)
             {
@@ -30,7 +42,8 @@ const CategoryContainer = () => {
             finally
             {
                 setLoading(false);
-            }})();
+            }
+        })();
     }, []);
 
     if (loading) return (
@@ -86,7 +99,9 @@ const CategoryContainer = () => {
                         categories.map((category) =>
                         (
                             <CategoryCard
-                                title={category.name} key={category.name} href={category.url}
+                                title={category.name} key={category.id}
+                                imgSrc={category.image} imgAlt={category.name}
+                                desc={category.description}
                             />
                         ))
                     }

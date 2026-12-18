@@ -1,0 +1,128 @@
+
+$dark: #212529;
+$muted: #777777;
+$accent: #b88e5a;
+$white: #ffffff;
+$border: #eeeeee;
+
+.offcanvas {
+  &.offcanvas-end {
+    width: 400px;
+    max-width: 100%;
+    background: $white;
+    border: none;
+
+    .offcanvas-header {
+      padding: 25px 30px;
+      min-height: 82px;
+      border-bottom: 1px solid $border;
+
+      .navbar-brand {
+        color: $dark;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        line-height: 1.15;
+      }
+
+      .btn-close {
+        width: 13px;
+        height: 13px;
+        opacity: 0.65;
+        transition: all 0.3s ease;
+
+        &:hover {
+          opacity: 1;
+          transform: rotate(90deg);
+        }
+
+        &:focus {
+          box-shadow: none;
+        }
+      }
+    }
+
+    .offcanvas-body {
+      padding: 35px 30px;
+
+      .navbar-custom {
+        padding: 0 !important;
+        border: none;
+        background: transparent;
+
+        .navbar-nav {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+
+          .nav-item {
+            border-bottom: 1px solid $border;
+
+            &:first-child {
+              border-top: 1px solid $border;
+            }
+
+            a {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 19px 0;
+              color: $dark;
+              text-decoration: none;
+              text-transform: uppercase;
+              font-size: 13px;
+              font-weight: 600;
+              letter-spacing: 0.7px;
+              transition: all 0.3s ease;
+
+              &::after {
+                content: '\2192';
+                font-size: 17px;
+                color: $accent;
+                opacity: 0;
+                transform: translateX(-8px);
+                transition: all 0.3s ease;
+              }
+
+              &:hover {
+                color: $accent;
+                padding-left: 8px;
+
+                &::after {
+                  opacity: 1;
+                  transform: translateX(0);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.offcanvas-backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+
+  &.show {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .offcanvas {
+    &.offcanvas-end {
+      width: 100%;
+
+      .offcanvas-header {
+        padding: 20px;
+      }
+
+      .offcanvas-body {
+        padding: 25px 20px;
+      }
+    }
+  }
+}
