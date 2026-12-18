@@ -1,6 +1,6 @@
 import './PageNotFound.scss';
 
-const PageNotFound = (props) =>
+const PageNotFound = () =>
 {
     return (
         <>

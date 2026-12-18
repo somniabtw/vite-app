@@ -72,7 +72,7 @@
 
 	&:after {
 		content: "\F12F";
-		font-family: "bootstrap-icons";
+		font-family: "bootstrap-icons", serif;
 		font-size: 40px;
 		color: #000;
 	}
@@ -83,7 +83,7 @@
 	position: absolute;
 	&:after {
 		content: "\F138";
-		font-family: "bootstrap-icons";
+		font-family: "bootstrap-icons", serif;
 		font-size: 40px;
 		color: #000;
 	}

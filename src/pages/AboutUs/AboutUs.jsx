@@ -1,6 +1,6 @@
 import './AboutUs.scss';
 
-const AboutUsPage = (props) =>
+const AboutUsPage = () =>
 {
     return (
         <>

@@ -1,6 +1,6 @@
 import './Favorites.scss';
 
-const Favorites = (props) =>
+const Favorites = () =>
 {
     return (
         <>

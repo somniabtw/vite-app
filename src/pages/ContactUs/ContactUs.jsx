@@ -1,6 +1,6 @@
 import './ContactUs.scss';
 
-const ContactUs = (props) =>
+const ContactUs = () =>
 {
     return (
         <>

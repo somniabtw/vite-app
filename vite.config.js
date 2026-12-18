@@ -8,4 +8,17 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        silenceDeprecations: [
+          'import',
+          'global-builtin',
+          'if-function',
+          'color-functions',
+          'legacy-js-api'
+        ]
+      }
+    }
+  }
 })

@@ -1,7 +1,7 @@
 import './CabinetLayout.scss';
 import {Outlet} from "react-router";
 
-const CabinetLayout = (props) =>
+const CabinetLayout = () =>
 {
     return (
         <>

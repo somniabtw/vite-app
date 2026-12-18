@@ -1,6 +1,6 @@
 import './Orders.scss';
 
-const Orders = (props) =>
+const Orders = () =>
 {
     return (
         <>

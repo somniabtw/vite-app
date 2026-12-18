@@ -1,6 +1,6 @@
 import './Profile.scss';
 
-const Profile = (props) =>
+const Profile = () =>
 {
     return (
         <>
